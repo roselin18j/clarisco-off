@@ -30,8 +30,8 @@
 
   .black-friday-offer .close-x {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: -7px;
+    right: 0;
     width: 26px;
     height: 26px;
     display: flex;
@@ -50,7 +50,7 @@
   }
 
   .black-friday-offer .close-x:hover {
-    background-color: #ffd700;
+    background-color: #ffdd75;
     border-color: transparent;
     color: #000;
     transform: rotate(90deg);
@@ -152,8 +152,10 @@
         <div class="container-fluid col-lg-10 py-4">
           <div class="row align-items-start justify-content-around g-3">
             <div class="col-lg-4 col-md-12 footer-logo-image">
-              <img loading="lazy" class="navbar-brand-footer"
-                src="https://assets.clarisco.com/clarisco-images/clarisco-logo-white.svg" alt="logo" />
+             <a class="navbar-brand" href="/">
+    <img class="logo-white"  style="filter: unset !important;"src="https://assets.clarisco.com/assets/portfolio-images/xmaswht-logo.png" alt="logo">
+    <img class="logo-black"  style="filter: unset !important;" src="https://assets.clarisco.com/assets/portfolio-images/xmasblk-logo.png" alt="logo">
+</a>
               <div class="list-group mt-lg-3 mt-0">
                 <span class="mb-lg-3 footer-typo-head">Contact Us</span>
                 <a target="_blank" rel="noreferrer"
@@ -367,7 +369,7 @@
 
       <section class="black-friday-offer">
         <a href="javascript-void(0)" data-bs-toggle="modal" data-bs-target="#PopForm" class="black-friday-link">
-          <img src="https://assets.clarisco.com/assets/portfolio-images/black-friday-poster.webp" data-anim-src="https://assets.clarisco.com/assets/portfolio-images/black-friday-1.webp" width="220" height="220" decoding="async" alt="Black Friday Offer">
+          <img src="https://assets.clarisco.com/assets/portfolio-images/black-friday-poster.gif" data-anim-src="https://assets.clarisco.com/assets/portfolio-images/black-friday.gif" width="220" height="220" decoding="async" alt="Black Friday Offer">
         </a>
 
         <span class="close-x" aria-label="Close offer">×</span>
@@ -416,7 +418,8 @@
            fetched them while the hero was still loading. They are now requested at
            DOMContentLoaded, in this same order (see __claLoadScripts in header.ejs);
            page DOMContentLoaded/load code still runs after they have loaded. -->
-      <script>
+
+<script>
         (function (list) {
           if (typeof window.__claLoadScripts === 'function') return window.__claLoadScripts(list);
           // Pages that don't use common-new/header.ejs (e.g. Blog/Readmore.ejs builds its own
@@ -438,725 +441,795 @@
           "/assets/js/contactform.js?v=20261118",
           "/assets/js/popupcontactform.js?v=20261118"
         ]);
+      </script> 
+
+      <script>
+        let recaptchaLoaded = false;
+
+        function loadRecaptcha() {
+          if (recaptchaLoaded) return;
+          recaptchaLoaded = true;
+
+          var script = document.createElement("script");
+          script.src = "https://www.google.com/recaptcha/api.js?onload=renderRecaptcha&render=explicit";
+          script.async = true;
+          script.defer = true;
+
+          document.body.appendChild(script);
+        }
+
+
+        function renderRecaptcha() {
+          if (typeof grecaptcha !== "undefined") {
+            // Rendering is triggered by the visitor's first keystroke; keep their
+            // cursor in that field so the rest of what they type isn't lost.
+            var focused = document.activeElement;
+            // grecaptcha.render throws on a missing element, which would stop the
+            // remaining widgets from rendering, so guard each container.
+            if (document.getElementById('recaptcha-container')) {
+              window.footerWidgetId = grecaptcha.render('recaptcha-container', {
+                sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
+              });
+            }
+            if (document.getElementById('popup-recaptcha-container')) {
+              window.popupWidgetId = grecaptcha.render('popup-recaptcha-container', {
+                sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
+              });
+            }
+            if (document.getElementById('shortFormRecaptcha')) {
+              window.shortFormWidgetId = grecaptcha.render('shortFormRecaptcha', {
+                sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99',
+                callback: function (token) {
+                  if (typeof recaptchaCompleted === 'function') recaptchaCompleted(token);
+                }
+              });
+            }
+            if (document.getElementById('pitchdesk-recaptcha-container')) {
+              window.pitchdeskWidgetId = grecaptcha.render('pitchdesk-recaptcha-container', {
+                sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
+              });
+            }
+            if (focused && focused !== document.body && document.activeElement !== focused) {
+              focused.focus({ preventScroll: true });
+            }
+          }
+        }
+
+        // reCAPTCHA tokens are single-use, so reset after every submit attempt.
+        function resetRecaptcha(widgetId) {
+          if (typeof grecaptcha !== "undefined" && widgetId !== undefined) {
+            grecaptcha.reset(widgetId);
+          }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+          ["footercontact", "popupcontact", "pdfform", "smallContactForm"].forEach(function (id) {
+            const form = document.getElementById(id);
+            if (form) form.addEventListener("input", loadRecaptcha, { once: true });
+          });
+        });
       </script>
 
 
-          <script>
-            let recaptchaLoaded = false;
-
-            function loadRecaptcha() {
-              if (recaptchaLoaded) return;
-              recaptchaLoaded = true;
-
-              var script = document.createElement("script");
-              script.src = "https://www.google.com/recaptcha/api.js?onload=renderRecaptcha&render=explicit";
-              script.async = true;
-              script.defer = true;
-
-              document.body.appendChild(script);
-            }
 
 
-            function renderRecaptcha() {
-              if (typeof grecaptcha !== "undefined") {
-                // Rendering is triggered by the visitor's first keystroke; keep their
-                // cursor in that field so the rest of what they type isn't lost.
-                var focused = document.activeElement;
-                // grecaptcha.render throws on a missing element, which would stop the
-                // remaining widgets from rendering, so guard each container.
-                if (document.getElementById('recaptcha-container')) {
-                  window.footerWidgetId = grecaptcha.render('recaptcha-container', {
-                    sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
-                  });
-                }
-                if (document.getElementById('popup-recaptcha-container')) {
-                  window.popupWidgetId = grecaptcha.render('popup-recaptcha-container', {
-                    sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
-                  });
-                }
-                if (document.getElementById('shortFormRecaptcha')) {
-                  window.shortFormWidgetId = grecaptcha.render('shortFormRecaptcha', {
-                    sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99',
-                    callback: function (token) {
-                      if (typeof recaptchaCompleted === 'function') recaptchaCompleted(token);
-                    }
-                  });
-                }
-                if (document.getElementById('pitchdesk-recaptcha-container')) {
-                  window.pitchdeskWidgetId = grecaptcha.render('pitchdesk-recaptcha-container', {
-                    sitekey: '6LdQzLEtAAAAAHr5lMRUCo8G_DriMlGGu4WZ0g99'
-                  });
-                }
-                if (focused && focused !== document.body && document.activeElement !== focused) {
-                  focused.focus({ preventScroll: true });
+      <script>
+        function openMenu(event, targetId) {
+          var target = targetId.trim();
+          var hoveredBtn = event.currentTarget;
+
+          var targetSection = document.getElementById(target);
+
+          if (!targetSection) {
+            console.warn(
+              'openMenu: no element found with id="' + target + '"'
+            );
+            return;
+          }
+
+          // -----------------------------------------
+          // 1. Remove active from previous main menu
+          // -----------------------------------------
+          var btnGroup =
+            hoveredBtn.closest('ul') || hoveredBtn.parentElement;
+
+          if (btnGroup) {
+            btnGroup
+              .querySelectorAll('.side-btn.active')
+              .forEach(function (btn) {
+                btn.classList.remove('active');
+              });
+          }
+
+          // -----------------------------------------
+          // 2. Remove active from main content sections
+          // -----------------------------------------
+          var sectionParent = targetSection.parentElement;
+
+          if (sectionParent) {
+            Array.prototype.forEach.call(
+              sectionParent.children,
+              function (sibling) {
+                if (
+                  sibling.classList &&
+                  sibling.classList.contains('content-section')
+                ) {
+                  sibling.classList.remove('active');
                 }
               }
-            }
-
-            // reCAPTCHA tokens are single-use, so reset after every submit attempt.
-            function resetRecaptcha(widgetId) {
-              if (typeof grecaptcha !== "undefined" && widgetId !== undefined) {
-                grecaptcha.reset(widgetId);
-              }
-            }
-
-            document.addEventListener("DOMContentLoaded", function () {
-              ["footercontact", "popupcontact", "pdfform", "smallContactForm"].forEach(function (id) {
-                const form = document.getElementById(id);
-                if (form) form.addEventListener("input", loadRecaptcha, { once: true });
-              });
-            });
-          </script>
-
-
-
-
-          <script>
-            function openMenu(event, targetId) {
-              var target = targetId.trim();
-              var hoveredBtn = event.currentTarget;
-
-              var targetSection = document.getElementById(target);
-
-              if (!targetSection) {
-                console.warn(
-                  'openMenu: no element found with id="' + target + '"'
-                );
-                return;
-              }
-
-              // -----------------------------------------
-              // 1. Remove active from previous main menu
-              // -----------------------------------------
-              var btnGroup =
-                hoveredBtn.closest('ul') || hoveredBtn.parentElement;
-
-              if (btnGroup) {
-                btnGroup
-                  .querySelectorAll('.side-btn.active')
-                  .forEach(function (btn) {
-                    btn.classList.remove('active');
-                  });
-              }
-
-              // -----------------------------------------
-              // 2. Remove active from main content sections
-              // -----------------------------------------
-              var sectionParent = targetSection.parentElement;
-
-              if (sectionParent) {
-                Array.prototype.forEach.call(
-                  sectionParent.children,
-                  function (sibling) {
-                    if (
-                      sibling.classList &&
-                      sibling.classList.contains('content-section')
-                    ) {
-                      sibling.classList.remove('active');
-                    }
-                  }
-                );
-              }
-
-              // -----------------------------------------
-              // 3. Activate current main button
-              // -----------------------------------------
-              hoveredBtn.classList.add('active');
-
-              // -----------------------------------------
-              // 4. Show current main menu
-              // -----------------------------------------
-              targetSection.classList.add('active');
-
-              // -----------------------------------------
-              // 5. RESET THIS MENU'S SUBMENU
-              // -----------------------------------------
-              resetSubMenu(targetSection);
-            }
-
-
-            function openSubMenu(event, targetId) {
-              var target = targetId.trim();
-              var hoveredBtn = event.currentTarget;
-
-              var targetSection = document.getElementById(target);
-
-              if (!targetSection) {
-                console.warn(
-                  'openSubMenu: no element found with id="' + target + '"'
-                );
-                return;
-              }
-
-              // -----------------------------------------
-              // Remove active from previous sub-button
-              // -----------------------------------------
-              var btnGroup = hoveredBtn.closest('ul');
-
-              if (btnGroup) {
-                btnGroup
-                  .querySelectorAll('.side-btn.active')
-                  .forEach(function (btn) {
-                    btn.classList.remove('active');
-                  });
-
-                // Add active to current sub-button
-                hoveredBtn.classList.add('active');
-              }
-
-              // -----------------------------------------
-              // Hide previous sub-content
-              // -----------------------------------------
-              var sectionParent = targetSection.parentElement;
-
-              if (sectionParent) {
-                sectionParent
-                  .querySelectorAll(':scope > .sub-content-section')
-                  .forEach(function (section) {
-                    section.classList.remove('active');
-                  });
-              }
-
-              // -----------------------------------------
-              // Show current sub-content
-              // -----------------------------------------
-              targetSection.classList.add('active');
-            }
-
-
-            // -----------------------------------------
-            // Reset submenu to first button/content
-            // -----------------------------------------
-            function resetSubMenu(menu) {
-
-              if (!menu) return;
-
-              // Find submenu buttons
-              var buttons = menu.querySelectorAll('.side-btn');
-
-              if (buttons.length) {
-                buttons.forEach(function (btn) {
-                  btn.classList.remove('active');
-                });
-
-                // First submenu button active
-                buttons[0].classList.add('active');
-              }
-
-              // Find submenu contents
-              var sections = menu.querySelectorAll('.sub-content-section');
-
-              if (sections.length) {
-                sections.forEach(function (section) {
-                  section.classList.remove('active');
-                });
-
-                // First submenu content active
-                sections[0].classList.add('active');
-              }
-            }
-          </script>
-
-          <script>
-            // Init after 'load': AOS measures every [data-aos] element, which forces a
-            // full layout of the page (~400ms on desktop). Running it at
-            // DOMContentLoaded put that long task inside the TBT window. The hero is
-            // exempt from AOS via CSS in header.ejs, so waiting does not delay LCP.
-            window.addEventListener('load', function () {
-              if (typeof AOS === 'undefined') return;
-
-              AOS.init({
-                once: true,
-                disableMutationObserver: true,
-                duration: 1200,
-                disable: function () {
-                  var maxWidth = 800;
-                  return window.innerWidth < maxWidth;
-                }
-              })
-            });
-
-          </script>
-
-          <!--Start of Tawk.to Script-->
-          <script>
-            const interval = setInterval(() => {
-              const iframes = document.querySelectorAll("iframe");
-
-              iframes.forEach((iframe) => {
-                if (!iframe.classList.contains("my-tawk-iframe")) {
-                  iframe.classList.add("my-tawk-iframe");
-                }
-              });
-
-              if (document.querySelector(".my-tawk-iframe")) {
-                clearInterval(interval);
-              }
-            }, 500);
-          </script>
-
-          <script>
-            function toggleTawk() {
-              const iframe = document.querySelector(".my-tawk-iframe");
-
-              if (!iframe) return;
-
-              const wrapper = iframe.closest("div");
-
-              if (document.body.classList.contains("over-hid")) {
-                wrapper.style.setProperty("z-index", "-1", "important");
-              } else {
-                wrapper.style.removeProperty("z-index");
-              }
-            }
-
-            const observer = new MutationObserver(toggleTawk);
-
-            observer.observe(document.body, {
-              attributes: true,
-              attributeFilter: ["class"]
-            });
-
-            // Initial check
-            toggleTawk();
-          </script>
-
-          <script>
-            let tawkLoaded = false;
-
-            function loadTawk() {
-              if (tawkLoaded) return;
-              tawkLoaded = true;
-
-              var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-              var s1 = document.createElement("script");
-              s1.async = true;
-              s1.src = "https://embed.tawk.to/6188bce46bb0760a4941920e/1fjv23nun";
-              s1.charset = "UTF-8";
-              s1.setAttribute("crossorigin", "*");
-
-              document.body.appendChild(s1);
-            }
-
-            ["scroll", "mousemove", "touchstart", "click"].forEach(event => {
-              window.addEventListener(event, loadTawk, { once: true });
-            });
-          </script>
-
-          <!--End of Tawk.to Script-->
-
-          <script>
-            function loadFacebookPixel() {
-              !function (f, b, e, v, n, t, s) {
-                if (f.fbq) return;
-                n = f.fbq = function () {
-                  n.callMethod ?
-                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-                };
-                if (!f._fbq) f._fbq = n;
-                n.push = n;
-                n.loaded = !0;
-                n.version = '2.0';
-                n.queue = [];
-                t = b.createElement(e);
-                t.async = !0;
-                t.src = v;
-                s = b.getElementsByTagName(e)[0];
-                s.parentNode.insertBefore(t, s);
-              }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-
-              fbq('init', '3257933594373394');
-              fbq('track', 'PageView');
-            }
-
-            window.addEventListener("scroll", loadFacebookPixel, { once: true });
-
-            /* Delay loading pixel */
-            // window.addEventListener("load", function(){
-            //   setTimeout(loadFacebookPixel, 3000);
-            // });
-          </script>
-
-
-          <script>
-            var btn = $('#button');
-
-            $(window).scroll(function () {
-              if ($(window).scrollTop() > 300) {
-                btn.addClass('show');
-              } else {
-                btn.removeClass('show');
-              }
-            });
-
-            btn.on('click', function (e) {
-              e.preventDefault();
-              $('html, body').animate({ scrollTop: 0 }, '300');
-            });
-          </script>
-
-          <script>
-            function hiddenshow() {
-              $(".top-offers-token-overrall").show();
-              $(".top-offers-token-overrall-2").hide();
-            }
-            setInterval(hiddenshow, 10000);
-
-          </script>
-          <script>
-            $(document).ready(function () {
-
-              $(".child-arrow-section").click(function () {
-                $(".top-offers-token-overrall").hide();
-                $(".top-offers-token-overrall-2").show();
-
-
-              });
-              $(".top-offers-token-overrall-2").click(function () {
-                $(".top-offers-token-overrall").show();
-                $(".top-offers-token-overrall-2").hide();
-
-              });
-              $(".child-arrow-section").click(function () {
-                $(".top-offers-token-overrall-2").show();
-              });
-            });
-
-          </script>
-
-          <script>
-            $(".diclaimer-content-button").click(function () {
-              $(".diclaimer-content").hide();
-            })
-            $(".itemconditionmenu").change(function () {
-              var conditionofitem = $(this).val();
-              document.getElementById("meta_itemcondition").placeholder = conditionofitem;
-            });
-          </script>
-
-
-
-
-          <script>
-            $(window).on("load", function () {
-
-              // Remove active classes
-              $('#features-section .nav-link').removeClass('active');
-              $('#features-section .tab-pane').removeClass('show active');
-
-              // Activate first nav
-              const firstTab = $('#features-section .nav-link').first();
-              firstTab.addClass('active');
-
-              // Activate its corresponding content
-              const target = firstTab.attr('data-bs-target');
-
-              $(target).addClass('show active');
-
-            });
-          </script>
-
-          <script>
-            document.addEventListener("DOMContentLoaded", function () {
-
-              const accordions = document.querySelectorAll(".accordion-collapse");
-
-              accordions.forEach(function (collapse) {
-
-                collapse.addEventListener("shown.bs.collapse", function () {
-
-                  let container = collapse.parentElement;
-
-                  while (container) {
-                    const style = window.getComputedStyle(container);
-
-                    if (
-                      (style.overflowY === "auto" || style.overflowY === "scroll") &&
-                      container.scrollHeight > container.clientHeight
-                    ) {
-                      break;
-                    }
-
-                    container = container.parentElement;
-                  }
-
-                  if (container) {
-                    collapse.scrollIntoView({
-                      behavior: "smooth",
-                      block: "nearest"
-                    });
-                  } else {
-                    collapse.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start"
-                    });
-                  }
-
-                });
-
-              });
-
-            });
-          </script>
-
-          <script>
-            let hoverTimeout;
-
-            function scheduleOpen(id) {
-              clearTimeout(hoverTimeout);
-
-              hoverTimeout = setTimeout(() => {
-
-                const collapse = document.getElementById(id);
-
-
-                document.querySelectorAll(".accordion-collapse.show").forEach(item => {
-                  if (item !== collapse) {
-                    bootstrap.Collapse.getOrCreateInstance(item).hide();
-                  }
-                });
-
-                // Open current
-                bootstrap.Collapse.getOrCreateInstance(collapse).show();
-
-                collapse.addEventListener("shown.bs.collapse", function handler() {
-
-                  const container = document.querySelector(".nwe-toke-sec-3-2");
-                  const item = collapse.closest(".accordion-item");
-
-                  // Scroll so the full answer becomes visible
-                  const scrollPos =
-                    item.offsetTop +
-                    item.offsetHeight -
-                    container.clientHeight +
-                    20;
-
-                  container.scrollTo({
-                    top: scrollPos,
-                    behavior: "smooth"
-                  });
-
-                  collapse.removeEventListener("shown.bs.collapse", handler);
-
-                }, { once: true });
-
-              }, 200);
-            }
-
-            function cancelOpen() {
-              clearTimeout(hoverTimeout);
-            }
-          </script>
-          <script>
-            function equalHeightCards() {
-              const cards = document.querySelectorAll(
-                ".revenue-streams-section .revenue-slider .revenue-card"
-              );
-
-              let maxHeight = 0;
-
-              // Reset height
-              cards.forEach(card => {
-                card.style.height = "auto";
-              });
-
-              // Find tallest card
-              cards.forEach(card => {
-                if (card.offsetHeight > maxHeight) {
-                  maxHeight = card.offsetHeight;
-                }
-              });
-
-              // Apply tallest height to all cards
-              cards.forEach(card => {
-                card.style.height = maxHeight + "px";
-              });
-            }
-
-            window.addEventListener("load", equalHeightCards);
-            window.addEventListener("resize", equalHeightCards);
-          </script>
-
-          <script>
-            document.addEventListener('DOMContentLoaded', function () {
-              const col = document.querySelector('.blog-sidebar-col');
-              if (!col) return;
-
-              const inner = document.createElement('div');
-              while (col.firstChild) inner.appendChild(col.firstChild);
-              col.appendChild(inner);
-              col.style.position = 'relative';
-
-              const HEADER = 90;  // fixed header height + gap
-              const GAP = 20;     // space left at the bottom of the screen
-
-              function update() {
-                if (window.innerWidth < 992) { inner.style.cssText = ''; return; }
-
-                const vh = window.innerHeight;
-                const cs = getComputedStyle(col);
-                const padL = parseFloat(cs.paddingLeft);
-                const padR = parseFloat(cs.paddingRight);
-                const width = col.clientWidth - padL - padR;
-                const rect = col.getBoundingClientRect();
-
-                inner.style.width = width + 'px';
-                const h = inner.offsetHeight;
-
-                // where the sidebar's top should be while fixed
-                // short sidebar: just under the header
-                // tall sidebar: its bottom touches the bottom of the screen
-                const stickTop = (h <= vh - HEADER - GAP) ? HEADER : (vh - GAP - h);
-
-                if (rect.top >= stickTop) {
-                  // normal position
-                  inner.style.position = 'relative';
-                  inner.style.top = '0';
-                  inner.style.bottom = 'auto';
-                  inner.style.left = '0';
-                } else if (rect.bottom - h <= stickTop) {
-                  // end of the article: rest at the bottom of the column
-                  inner.style.position = 'absolute';
-                  inner.style.top = 'auto';
-                  inner.style.bottom = '0';
-                  inner.style.left = padL + 'px';
-                } else {
-                  // fixed while scrolling
-                  inner.style.position = 'fixed';
-                  inner.style.top = stickTop + 'px';
-                  inner.style.bottom = 'auto';
-                  inner.style.left = (rect.left + padL) + 'px';
-                }
-              }
-
-              let ticking = false;
-              window.addEventListener('scroll', function () {
-                if (!ticking) {
-                  requestAnimationFrame(function () { update(); ticking = false; });
-                  ticking = true;
-                }
-              }, { passive: true });
-
-              window.addEventListener('resize', update);
-              window.addEventListener('load', update);
-              update();
-            });
-          </script>
-
-
-          <!-- black friday -->
-
-          <script>
-            document.addEventListener("DOMContentLoaded", function () {
-              const offer = document.querySelector(".black-friday-offer");
-              const closeButton = document.querySelector(".black-friday-offer .close-x");
-
-              if (offer && closeButton) {
-                closeButton.addEventListener("click", function (event) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  offer.classList.add("over");
-                });
-              }
-            });
-
-            // The animated banner (~1 MB) is swapped in only after the page has
-            // loaded or the visitor interacts, so it never competes with the hero.
-            (function () {
-              var done = false;
-              function loadOfferAnimation() {
-                if (done) return;
-                done = true;
-                var img = document.querySelector(".black-friday-offer img[data-anim-src]");
-                if (!img || img.closest(".black-friday-offer.over")) return;
-                var anim = new Image();
-                anim.onload = function () { img.src = anim.src; };
-                anim.src = img.getAttribute("data-anim-src");
-              }
-              ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
-                window.addEventListener(eventName, loadOfferAnimation, { once: true, passive: true });
-              });
-              window.addEventListener("load", function () { setTimeout(loadOfferAnimation, 4000); }, { once: true });
-            })();
-          </script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const floatingNav = document.querySelector(".floating-nav");
-    const closeBtn = document.querySelector(".floating-nav-close");
-
-    if (!floatingNav) return;
-
-    let hideTimer;
-    let manuallyClosed = false;
-
-    function pastHero() {
-        return window.scrollY >= window.innerHeight;
-    }
-
-    function showNav() {
-
-        if (!pastHero() || manuallyClosed) return;
-
-        floatingNav.classList.add("show");
-
-        clearTimeout(hideTimer);
-
-        // Automatically hide after 3 seconds
-        hideTimer = setTimeout(() => {
-            floatingNav.classList.remove("show");
-        }, 3000);
-    }
-
-    function hideNav() {
-        floatingNav.classList.remove("show");
-        clearTimeout(hideTimer);
-    }
-
-    // Manual close
-    if (closeBtn) {
-        closeBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            manuallyClosed = true;
-            hideNav();
-        });
-    }
-
-    // Initial state
-    if (pastHero()) {
-        showNav();
-    }
-
-    // Show again when user scrolls
-    window.addEventListener("scroll", function () {
-
-        if (pastHero()) {
-            manuallyClosed = false;
-            showNav();
-        } else {
-            hideNav();
+            );
+          }
+
+          // -----------------------------------------
+          // 3. Activate current main button
+          // -----------------------------------------
+          hoveredBtn.classList.add('active');
+
+          // -----------------------------------------
+          // 4. Show current main menu
+          // -----------------------------------------
+          targetSection.classList.add('active');
+
+          // -----------------------------------------
+          // 5. RESET THIS MENU'S SUBMENU
+          // -----------------------------------------
+          resetSubMenu(targetSection);
         }
 
-    });
 
-    // Show on other user interactions
-    ["mousemove", "click", "keydown", "touchstart", "wheel"].forEach(event => {
+        function openSubMenu(event, targetId) {
+          var target = targetId.trim();
+          var hoveredBtn = event.currentTarget;
 
-        document.addEventListener(event, function () {
+          var targetSection = document.getElementById(target);
 
-            if (!manuallyClosed && pastHero()) {
-                showNav();
+          if (!targetSection) {
+            console.warn(
+              'openSubMenu: no element found with id="' + target + '"'
+            );
+            return;
+          }
+
+          // -----------------------------------------
+          // Remove active from previous sub-button
+          // -----------------------------------------
+          var btnGroup = hoveredBtn.closest('ul');
+
+          if (btnGroup) {
+            btnGroup
+              .querySelectorAll('.side-btn.active')
+              .forEach(function (btn) {
+                btn.classList.remove('active');
+              });
+
+            // Add active to current sub-button
+            hoveredBtn.classList.add('active');
+          }
+
+          // -----------------------------------------
+          // Hide previous sub-content
+          // -----------------------------------------
+          var sectionParent = targetSection.parentElement;
+
+          if (sectionParent) {
+            sectionParent
+              .querySelectorAll(':scope > .sub-content-section')
+              .forEach(function (section) {
+                section.classList.remove('active');
+              });
+          }
+
+          // -----------------------------------------
+          // Show current sub-content
+          // -----------------------------------------
+          targetSection.classList.add('active');
+        }
+
+
+        // -----------------------------------------
+        // Reset submenu to first button/content
+        // -----------------------------------------
+        function resetSubMenu(menu) {
+
+          if (!menu) return;
+
+          // Find submenu buttons
+          var buttons = menu.querySelectorAll('.side-btn');
+
+          if (buttons.length) {
+            buttons.forEach(function (btn) {
+              btn.classList.remove('active');
+            });
+
+            // First submenu button active
+            buttons[0].classList.add('active');
+          }
+
+          // Find submenu contents
+          var sections = menu.querySelectorAll('.sub-content-section');
+
+          if (sections.length) {
+            sections.forEach(function (section) {
+              section.classList.remove('active');
+            });
+
+            // First submenu content active
+            sections[0].classList.add('active');
+          }
+        }
+      </script>
+
+      <script>
+        // Init after 'load': AOS measures every [data-aos] element, which forces a
+        // full layout of the page (~400ms on desktop). Running it at
+        // DOMContentLoaded put that long task inside the TBT window. The hero is
+        // exempt from AOS via CSS in header.ejs, so waiting does not delay LCP.
+        window.addEventListener('load', function () {
+          if (typeof AOS === 'undefined') return;
+
+          AOS.init({
+            once: true,
+            disableMutationObserver: true,
+            duration: 1200,
+            disable: function () {
+              var maxWidth = 800;
+              return window.innerWidth < maxWidth;
             }
-
+          })
         });
 
-    });
+      </script>
 
-});
+      <!--Start of Tawk.to Script-->
+      <script>
+        const interval = setInterval(() => {
+          const iframes = document.querySelectorAll("iframe");
+
+          iframes.forEach((iframe) => {
+            if (!iframe.classList.contains("my-tawk-iframe")) {
+              iframe.classList.add("my-tawk-iframe");
+            }
+          });
+
+          if (document.querySelector(".my-tawk-iframe")) {
+            clearInterval(interval);
+          }
+        }, 500);
+      </script>
+
+      <script>
+        function toggleTawk() {
+          const iframe = document.querySelector(".my-tawk-iframe");
+
+          if (!iframe) return;
+
+          const wrapper = iframe.closest("div");
+
+          if (document.body.classList.contains("over-hid")) {
+            wrapper.style.setProperty("z-index", "-1", "important");
+          } else {
+            wrapper.style.removeProperty("z-index");
+          }
+        }
+
+        const observer = new MutationObserver(toggleTawk);
+
+        observer.observe(document.body, {
+          attributes: true,
+          attributeFilter: ["class"]
+        });
+
+        // Initial check
+        toggleTawk();
+      </script>
+
+      <script>
+        let tawkLoaded = false;
+
+        function loadTawk() {
+          if (tawkLoaded) return;
+          tawkLoaded = true;
+
+          var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+          var s1 = document.createElement("script");
+          s1.async = true;
+          s1.src = "https://embed.tawk.to/6188bce46bb0760a4941920e/1fjv23nun";
+          s1.charset = "UTF-8";
+          s1.setAttribute("crossorigin", "*");
+
+          document.body.appendChild(s1);
+        }
+
+        ["scroll", "mousemove", "touchstart", "click"].forEach(event => {
+          window.addEventListener(event, loadTawk, { once: true });
+        });
+      </script>
+
+      <!--End of Tawk.to Script-->
+
+      <script>
+        function loadFacebookPixel() {
+          !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+          fbq('init', '3257933594373394');
+          fbq('track', 'PageView');
+        }
+
+        window.addEventListener("scroll", loadFacebookPixel, { once: true });
+
+        /* Delay loading pixel */
+        // window.addEventListener("load", function(){
+        //   setTimeout(loadFacebookPixel, 3000);
+        // });
+      </script>
+
+
+      <script>
+        var btn = $('#button');
+
+        $(window).scroll(function () {
+          if ($(window).scrollTop() > 300) {
+            btn.addClass('show');
+          } else {
+            btn.removeClass('show');
+          }
+        });
+
+        btn.on('click', function (e) {
+          e.preventDefault();
+          $('html, body').animate({ scrollTop: 0 }, '300');
+        });
+      </script>
+
+      <script>
+        function hiddenshow() {
+          $(".top-offers-token-overrall").show();
+          $(".top-offers-token-overrall-2").hide();
+        }
+        setInterval(hiddenshow, 10000);
+
+      </script>
+      <script>
+        $(document).ready(function () {
+
+          $(".child-arrow-section").click(function () {
+            $(".top-offers-token-overrall").hide();
+            $(".top-offers-token-overrall-2").show();
+
+
+          });
+          $(".top-offers-token-overrall-2").click(function () {
+            $(".top-offers-token-overrall").show();
+            $(".top-offers-token-overrall-2").hide();
+
+          });
+          $(".child-arrow-section").click(function () {
+            $(".top-offers-token-overrall-2").show();
+          });
+        });
+
+      </script>
+
+      <script>
+        $(".diclaimer-content-button").click(function () {
+          $(".diclaimer-content").hide();
+        })
+        $(".itemconditionmenu").change(function () {
+          var conditionofitem = $(this).val();
+          document.getElementById("meta_itemcondition").placeholder = conditionofitem;
+        });
+      </script>
+
+
+
+
+      <script>
+        $(window).on("load", function () {
+
+          // Remove active classes
+          $('#features-section .nav-link').removeClass('active');
+          $('#features-section .tab-pane').removeClass('show active');
+
+          // Activate first nav
+          const firstTab = $('#features-section .nav-link').first();
+          firstTab.addClass('active');
+
+          // Activate its corresponding content
+          const target = firstTab.attr('data-bs-target');
+
+          $(target).addClass('show active');
+
+        });
+      </script>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const accordions = document.querySelectorAll(".accordion-collapse");
+
+          accordions.forEach(function (collapse) {
+
+            collapse.addEventListener("shown.bs.collapse", function () {
+
+              let container = collapse.parentElement;
+
+              while (container) {
+                const style = window.getComputedStyle(container);
+
+                if (
+                  (style.overflowY === "auto" || style.overflowY === "scroll") &&
+                  container.scrollHeight > container.clientHeight
+                ) {
+                  break;
+                }
+
+                container = container.parentElement;
+              }
+
+              if (container) {
+                collapse.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest"
+                });
+              } else {
+                collapse.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start"
+                });
+              }
+
+            });
+
+          });
+
+        });
+      </script>
+
+      <script>
+        let hoverTimeout;
+
+        function scheduleOpen(id) {
+          clearTimeout(hoverTimeout);
+
+          hoverTimeout = setTimeout(() => {
+
+            const collapse = document.getElementById(id);
+
+
+            document.querySelectorAll(".accordion-collapse.show").forEach(item => {
+              if (item !== collapse) {
+                bootstrap.Collapse.getOrCreateInstance(item).hide();
+              }
+            });
+
+            // Open current
+            bootstrap.Collapse.getOrCreateInstance(collapse).show();
+
+            collapse.addEventListener("shown.bs.collapse", function handler() {
+
+              const container = document.querySelector(".nwe-toke-sec-3-2");
+              const item = collapse.closest(".accordion-item");
+
+              // Scroll so the full answer becomes visible
+              const scrollPos =
+                item.offsetTop +
+                item.offsetHeight -
+                container.clientHeight +
+                20;
+
+              container.scrollTo({
+                top: scrollPos,
+                behavior: "smooth"
+              });
+
+              collapse.removeEventListener("shown.bs.collapse", handler);
+
+            }, { once: true });
+
+          }, 200);
+        }
+
+        function cancelOpen() {
+          clearTimeout(hoverTimeout);
+        }
+      </script>
+      <script>
+        function equalHeightCards() {
+          const cards = document.querySelectorAll(
+            ".revenue-streams-section .revenue-slider .revenue-card"
+          );
+
+          let maxHeight = 0;
+
+          // Reset height
+          cards.forEach(card => {
+            card.style.height = "auto";
+          });
+
+          // Find tallest card
+          cards.forEach(card => {
+            if (card.offsetHeight > maxHeight) {
+              maxHeight = card.offsetHeight;
+            }
+          });
+
+          // Apply tallest height to all cards
+          cards.forEach(card => {
+            card.style.height = maxHeight + "px";
+          });
+        }
+
+        window.addEventListener("load", equalHeightCards);
+        window.addEventListener("resize", equalHeightCards);
+      </script>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const col = document.querySelector('.blog-sidebar-col');
+          if (!col) return;
+
+          const inner = document.createElement('div');
+          while (col.firstChild) inner.appendChild(col.firstChild);
+          col.appendChild(inner);
+          col.style.position = 'relative';
+
+          const HEADER = 90;  // fixed header height + gap
+          const GAP = 20;     // space left at the bottom of the screen
+
+          function update() {
+            if (window.innerWidth < 992) { inner.style.cssText = ''; return; }
+
+            const vh = window.innerHeight;
+            const cs = getComputedStyle(col);
+            const padL = parseFloat(cs.paddingLeft);
+            const padR = parseFloat(cs.paddingRight);
+            const width = col.clientWidth - padL - padR;
+            const rect = col.getBoundingClientRect();
+
+            inner.style.width = width + 'px';
+            const h = inner.offsetHeight;
+
+            // where the sidebar's top should be while fixed
+            // short sidebar: just under the header
+            // tall sidebar: its bottom touches the bottom of the screen
+            const stickTop = (h <= vh - HEADER - GAP) ? HEADER : (vh - GAP - h);
+
+            if (rect.top >= stickTop) {
+              // normal position
+              inner.style.position = 'relative';
+              inner.style.top = '0';
+              inner.style.bottom = 'auto';
+              inner.style.left = '0';
+            } else if (rect.bottom - h <= stickTop) {
+              // end of the article: rest at the bottom of the column
+              inner.style.position = 'absolute';
+              inner.style.top = 'auto';
+              inner.style.bottom = '0';
+              inner.style.left = padL + 'px';
+            } else {
+              // fixed while scrolling
+              inner.style.position = 'fixed';
+              inner.style.top = stickTop + 'px';
+              inner.style.bottom = 'auto';
+              inner.style.left = (rect.left + padL) + 'px';
+            }
+          }
+
+          let ticking = false;
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              requestAnimationFrame(function () { update(); ticking = false; });
+              ticking = true;
+            }
+          }, { passive: true });
+
+          window.addEventListener('resize', update);
+          window.addEventListener('load', update);
+          update();
+        });
+      </script>
+
+
+      <!-- black friday -->
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const offer = document.querySelector(".black-friday-offer");
+          const closeButton = document.querySelector(".black-friday-offer .close-x");
+
+          if (offer && closeButton) {
+            closeButton.addEventListener("click", function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+              offer.classList.add("over");
+            });
+          }
+        });
+
+        // The animated banner (~1 MB) is swapped in only after the page has
+        // loaded or the visitor interacts, so it never competes with the hero.
+        (function () {
+          var done = false;
+          function loadOfferAnimation() {
+            if (done) return;
+            done = true;
+            var img = document.querySelector(".black-friday-offer img[data-anim-src]");
+            if (!img || img.closest(".black-friday-offer.over")) return;
+            var anim = new Image();
+            anim.onload = function () { img.src = anim.src; };
+            anim.src = img.getAttribute("data-anim-src");
+          }
+          ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
+            window.addEventListener(eventName, loadOfferAnimation, { once: true, passive: true });
+          });
+          window.addEventListener("load", function () { setTimeout(loadOfferAnimation, 4000); }, { once: true });
+        })();
+      </script>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+          const floatingNav = document.querySelector(".floating-nav");
+          const closeBtn = document.querySelector(".floating-nav-close");
+
+          if (!floatingNav) return;
+
+          let hideTimer;
+          let manuallyClosed = false;
+
+          function pastHero() {
+            return window.scrollY >= window.innerHeight;
+          }
+
+          function showNav() {
+
+            if (!pastHero() || manuallyClosed) return;
+
+            floatingNav.classList.add("show");
+
+            clearTimeout(hideTimer);
+
+            // Automatically hide after 3 seconds
+            hideTimer = setTimeout(() => {
+              floatingNav.classList.remove("show");
+            }, 3000);
+          }
+
+          function hideNav() {
+            floatingNav.classList.remove("show");
+            clearTimeout(hideTimer);
+          }
+
+          // Manual close
+          if (closeBtn) {
+            closeBtn.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+
+              manuallyClosed = true;
+              hideNav();
+            });
+          }
+
+          // Initial state
+          if (pastHero()) {
+            showNav();
+          }
+
+          // Show again when user scrolls
+          window.addEventListener("scroll", function () {
+
+            if (pastHero()) {
+              manuallyClosed = false;
+              showNav();
+            } else {
+              hideNav();
+            }
+
+          });
+
+          // Show on other user interactions
+          ["mousemove", "click", "keydown", "touchstart", "wheel"].forEach(event => {
+
+            document.addEventListener(event, function () {
+
+              if (!manuallyClosed && pastHero()) {
+                showNav();
+              }
+
+            });
+
+          });
+
+        });
+      </script>
+  
+  <script>
+(()=>{
+const ALWAYS=false; /* false = snow falls while you hover, true = snow falls all the time */
+const SNOWC='#E6EAF9';
+const R=(a,b)=>a+Math.random()*(b-a);
+
+function start(){
+  if(document.getElementById('snow-layer'))return;
+  const body=document.body;
+  /* snow layer is added to the page body automatically, no HTML needed */
+  const cv=document.createElement('canvas');
+  cv.id='snow-layer';
+  cv.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+  body.appendChild(cv);
+  const ctx=cv.getContext('2d');
+  let W,H,S;
+  function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);S=Math.max(.75,Math.min(1.1,W/1100))}
+  addEventListener('resize',resize);resize();
+
+  /* three snow shapes: soft round dot, solid round ball, branched flake */
+  function shape(k,z){
+    ctx.strokeStyle=SNOWC;ctx.fillStyle=SNOWC;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(1,z/7);
+    if(k===0){const g=ctx.createRadialGradient(0,0,0,0,0,z);g.addColorStop(0,'rgba(230,234,249,1)');g.addColorStop(.5,'rgba(230,234,249,.55)');g.addColorStop(1,'rgba(230,234,249,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,z,0,6.3);ctx.fill()}
+    else if(k===6){ctx.beginPath();ctx.arc(0,0,z*.55,0,6.3);ctx.fill()}
+    else if(k===1){ctx.beginPath();for(let i=0;i<6;i++){ctx.save();ctx.rotate(i*Math.PI/3);ctx.moveTo(0,0);ctx.lineTo(0,-z);ctx.moveTo(0,-z*.55);ctx.lineTo(z*.26,-z*.8);ctx.moveTo(0,-z*.55);ctx.lineTo(-z*.26,-z*.8);ctx.restore()}ctx.stroke()}
+  }
+
+  const flakes=[];
+  function add(y){
+    const z=R(2.5,10);
+    flakes.push({x:R(0,W),y,z,v:R(28,70),k:[0,6,1][Math.random()*3|0],r:R(0,6.28),vr:R(-1,1),p:R(0,6.28),a:R(.45,.95),sw:R(12,34),age:0});
+  }
+
+  /* hover state */
+  const m={on:false};
+  addEventListener('pointermove',()=>m.on=true);
+  addEventListener('pointerdown',()=>m.on=true);
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')m.on=false});
+  addEventListener('pointercancel',()=>m.on=false);
+  document.documentElement.addEventListener('mouseleave',()=>m.on=false);
+
+  let last=performance.now(),time=0,acc=0,was=false;
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+    /* pages with <body class="no-snow"> get no snow */
+    if(body.classList.contains('no-snow')){
+      if(flakes.length){flakes.length=0;ctx.clearRect(0,0,W,H)}
+      cv.style.display='none';was=false;
+      requestAnimationFrame(frame);return;
+    }
+    cv.style.display='';
+    const active=ALWAYS||m.on;
+    if(active&&!was)for(let i=0;i<32;i++)add(R(-10,H));
+    was=active;
+    if(active){acc+=dt*16;while(acc>=1){acc--;add(-14)}}
+    if(flakes.length>700)flakes.splice(0,flakes.length-700);
+    ctx.clearRect(0,0,W,H);
+    for(let i=flakes.length-1;i>=0;i--){
+      const f=flakes[i];f.age+=dt;
+      f.y+=f.v*dt*(.6+f.z/18);f.x+=Math.sin(time*.9+f.p)*f.sw*dt;f.r+=f.vr*dt;
+      if(f.y>H+16||f.x<-20||f.x>W+20){flakes.splice(i,1);continue}
+      ctx.save();ctx.globalAlpha=f.a*Math.min(1,f.age*2.5);ctx.translate(f.x,f.y);ctx.rotate(f.r);shape(f.k,f.z*S);ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
 </script>
-          <!--/email_off-->
-          </body>
+      <!--/email_off-->
+      </body>
 
-          </html>
+      </html>

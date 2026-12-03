@@ -2709,6 +2709,12 @@ router.get("/blog/how-to-create-bep-20-token", function (req, res, next) {
   res.redirect(301, "/how-to-create-bep-20-token");
 });
 router.get(
+  "/blog/top-10-white-label-solutions-for-neo-bankstop-10-white-label-solutions-for-neo-banks",
+  function (req, res) {
+    res.redirect(301, "/blog/top-10-white-label-solutions-for-neo-banks");
+  }
+);
+router.get(
   "/blog/category/blog/how-to-create-bep-20-token",
   function (req, res, next) {
     res.redirect(301, "/how-to-create-bep-20-token");

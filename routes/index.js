@@ -4718,6 +4718,26 @@ router.get("/stable-coin-development", async function (req, res) {
   );
 });
 
+router.get("/healthcare-app-development-company", async function (req, res) {
+  const path = req.path.split("/");
+  async.parallel(
+    {
+      cmsdata: function (cb) {
+        pages.findOne({ page_link: path[1] }).exec(cb);
+      },
+    },
+    function (err, results) {
+      try {
+        res.render("Healthcare/healthcare-app-development-company.ejs", {
+          metadata: results.cmsdata,
+        });
+      } catch (err) {
+        return callback(new Error("Error"));
+      }
+    },
+  );
+});
+
 router.get("/wallet-development", function (req, res, next) {
   res.redirect(301, "/cryptocurrency-wallet-development-company");
 });

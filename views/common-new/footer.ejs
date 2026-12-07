@@ -1159,8 +1159,9 @@
         });
       </script>
   
-  <script>
+<script>
 (()=>{
+const MAX=30; /* snow flakes on screen at once */
 const ALWAYS=false; /* false = snow falls while you hover, true = snow falls all the time */
 const SNOWC='#E6EAF9';
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -1211,16 +1212,16 @@ function start(){
     }
     cv.style.display='';
     const active=ALWAYS||m.on;
-    if(active&&!was)for(let i=0;i<32;i++)add(R(-10,H));
+    if(active&&!was)for(let i=0;i<MAX;i++)add(R(-10,H*.7));
     was=active;
-    if(active){acc+=dt*16;while(acc>=1){acc--;add(-14)}}
+    if(active){acc+=dt*8;while(acc>=1){acc--;if(flakes.length<MAX)add(-14)}}
     if(flakes.length>700)flakes.splice(0,flakes.length-700);
     ctx.clearRect(0,0,W,H);
     for(let i=flakes.length-1;i>=0;i--){
       const f=flakes[i];f.age+=dt;
       f.y+=f.v*dt*(.6+f.z/18);f.x+=Math.sin(time*.9+f.p)*f.sw*dt;f.r+=f.vr*dt;
-      if(f.y>H+16||f.x<-20||f.x>W+20){flakes.splice(i,1);continue}
-      ctx.save();ctx.globalAlpha=f.a*Math.min(1,f.age*2.5);ctx.translate(f.x,f.y);ctx.rotate(f.r);shape(f.k,f.z*S);ctx.restore();
+      if(f.y>H*.96||f.x<-20||f.x>W+20){flakes.splice(i,1);continue}
+      ctx.save();ctx.globalAlpha=f.a*Math.min(1,f.age*2.5)*(1-Math.min(1,Math.max(0,(f.y-H*.6)/(H*.35))));ctx.translate(f.x,f.y);ctx.rotate(f.r);shape(f.k,f.z*S);ctx.restore();
     }
     requestAnimationFrame(frame);
   }
@@ -1229,7 +1230,6 @@ function start(){
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
-      <!--/email_off-->
       </body>
 
       </html>
